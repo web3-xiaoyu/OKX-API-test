@@ -89,7 +89,7 @@ async function send() {
       method: method.value,
       url: u,
       data,
-      timeout: 20000
+      timeout: 5000
     })
     respTimeMs.value = Math.round(performance.now() - start)
     respStatus.value = res.status
@@ -129,7 +129,7 @@ async function send() {
                 size="small"
                 style="width: 110px;"
               />
-              <n-tag type="info">URL 内可直接写 ?a=1&b=2</n-tag>
+              <n-tag type="info">URL 可直接带 query</n-tag>
             </n-space>
 
             <n-button type="primary" :loading="sending" @click="send">发送</n-button>

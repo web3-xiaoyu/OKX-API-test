@@ -168,7 +168,7 @@ async function send() {
       url: fullUrl,
       data, // POST 时发送字符串 JSON
       headers,
-      timeout: 20000
+      timeout: 5000
     })
 
     respTimeMs.value = Math.round(performance.now() - start)
