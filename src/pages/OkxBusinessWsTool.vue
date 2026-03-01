@@ -68,10 +68,10 @@ const prettyJson = ref(true)
 
 // ===== 手动发送 =====
 const sendText = ref(`{
-    "op": "unsubscribe",
+    "op": "subscribe",
     "args": [{
-        "channel": "candle1D",
-        "instId": "BTC-USDT"
+        "channel": "candle15m",
+        "instId": "BTC-USDT-SWAP"
     }]
 }`)
 

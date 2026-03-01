@@ -8,8 +8,13 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 export default defineConfig({
   plugins: [
     vue(),
-    vueDevTools(),
+   // vueDevTools(),
   ],
+  server: {
+    host: true,        // 等价于 0.0.0.0
+    port: 5173,
+    strictPort: true
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
