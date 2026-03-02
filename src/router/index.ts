@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 import OkxPublicWsTool from '../pages/OkxPublicWsTool.vue'
 import HttpTool from '../pages/HttpTool.vue'
 import OkxSignedTool from '../pages/OkxSignedTool.vue'
@@ -6,7 +6,7 @@ import OkxPrivateWsTool from '../pages/OkxPrivateWsTool.vue'
 import OkxBusinessWsTool from '../pages/OkxBusinessWsTool.vue'
 
 export const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHashHistory(),
   routes: [
     { path: '/', redirect: '/http-public' },
     { path: '/http-public', component: HttpTool },

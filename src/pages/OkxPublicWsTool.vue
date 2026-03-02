@@ -39,7 +39,7 @@ function startPingLoop() {
     try {
       ws.send('ping')
       // 不想记录 ping 的话，注释掉下一行
-      pushLog('OUT', 'ping')
+      //pushLog('OUT', 'ping')
     } catch (e: any) {
       pushLog('ERR', `PING FAILED: ${String(e?.message || e)}`)
     }
@@ -171,6 +171,10 @@ function sendManual() {
   sendRaw(text)
 }
 
+function copy(text: string) {
+  navigator.clipboard.writeText(text)
+  msg.success('已复制')
+}
 // ---------- 清空日志 ----------
 function clearLogs() {
   logs.value = []
@@ -209,22 +213,18 @@ onBeforeUnmount(() => {
           </n-form>
 
           <div style="color:#888; font-size: 12px;">
-            连接成功后会后台每 {{ PING_INTERVAL_SEC }} 秒自动发送一次 <b>ping</b>，收到 <b>pong</b> 将自动忽略不显示。
+            已连接后会每 {{ PING_INTERVAL_SEC }} 秒后台发送一次 <b>ping</b>（不显示），收到 <b>pong</b> 会忽略不显示。
           </div>
 
           <n-divider style="margin: 8px 0;" />
 
           <n-card title="手动发送" size="small" embedded>
             <n-space vertical size="small">
-              <n-input
-                v-model:value="sendText"
-                type="textarea"
-                :autosize="{ minRows: 8, maxRows: 16 }"
-                placeholder="发送到服务器的内容（可为 JSON 字符串/普通文本）"
-              />
-              <n-button type="primary" :disabled="status !== 'CONNECTED'" @click="sendManual">
-                发送到服务器
-              </n-button>
+              <n-input v-model:value="sendText" type="textarea" :autosize="{ minRows: 8, maxRows: 16 }" />
+              <n-space>
+                <n-button type="primary" size="small" :disabled="status !== 'CONNECTED'" @click="sendManual">发送</n-button>
+                <n-button size="small" @click="copy(sendText)">复制</n-button>
+              </n-space>
             </n-space>
           </n-card>
         </n-space>

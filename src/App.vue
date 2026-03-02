@@ -151,6 +151,14 @@ onMounted(() => {
   // 每2分钟自动检查一次
   setInterval(runNetworkHealthCheck, 2 * 60 * 1000)
 })
+
+function handleDocClick(e: MouseEvent) {
+  // 阻止 naive-ui 默认的 tab 切换行为
+  e.preventDefault()
+  e.stopPropagation()
+
+  window.open('https://www.okx.com/docs-v5/zh/', '_blank')
+}
 </script>
 
 <template>
@@ -168,6 +176,7 @@ onMounted(() => {
               <n-tab name="ws-public">WS(公有)</n-tab>
               <n-tab name="ws-private">WS(私有)</n-tab>
               <n-tab name="ws-business">WS(业务)</n-tab>
+              <n-tab name="okx-docs" @click="handleDocClick">接口文档</n-tab>
             </n-tabs>
 
             <div class="right-tools">
